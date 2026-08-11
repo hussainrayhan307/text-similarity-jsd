@@ -1,0 +1,100 @@
+Rayhan Hussain (rsh115)
+Michael Vega (mav208)
+
+Project 2: File Similarity
+
+
+Overview:
+----------
+
+This program analyzes text files by computing word frequencies and preparing data for comparison using the Jensen-Shannon Divergence (JSD). It supports both individual files and directories. If a directory is provided, the program recursively traverses it and processes all .txt files.
+
+
+Detailed Analysis of Program:
+---------------------------------
+
+Reads one or more files or directories from command-line arguments  
+Recursively traverses directories to locate .txt files  
+Parses text into words (alphanumeric characters and hyphens '-')  
+Converts all words to lowercase  
+Dynamically stores words using a linked list  
+Maintains word counts in lexicographic order  
+Computes total word counts per file  
+Calculates word frequencies for each file  
+Prepares data structures for Jensen-Shannon Divergence (JSD) comparison  
+
+
+Steps for the program:
+----------------------
+
+1. The program takes file and/or directory paths as input  
+2. Each argument is checked using stat():
+   - If it is a directory, it is recursively traversed  
+   - If it is a file, it is processed directly  
+3. Each .txt file is read using low-level I/O (open/read)  
+4. Words are extracted character by character:
+   - Letters, digits, and '-' are considered part of words  
+   - All words are converted to lowercase  
+5. A linked list is used to:
+   - Insert new words in sorted order  
+   - Increment counts for duplicate words  
+6. After processing:
+   - Total word count is stored  
+   - Frequency of each word is calculated  
+7. JSD is computed between files  
+
+
+Data Structures:
+----------------
+
+Linked list (node):
+   - Stores word, count, frequency, and next pointer  
+   - Maintains lexicographic order  
+
+file_result struct:
+   - Stores file path  
+   - Total word count  
+   - Head of linked list  
+
+
+Memory Management:
+------------------
+
+Dynamic memory allocation is used for:
+   - Words  
+   - Linked list nodes  
+   - File paths  
+All allocated memory is freed at program termination  
+
+
+Compilation:
+------------
+
+Use the provided Makefile:
+   make
+
+
+Run:
+   ./compare file1.txt file2.txt  
+   ./compare directory/  
+   ./compare file1.txt directory/  
+
+
+Clean:
+   make clean  
+
+
+Error Handling:
+---------------
+
+Prints an error if fewer than 2 files are processed  
+Prints an error if a file or directory does not exist  
+Handles malloc, open, read, and stat failures  
+
+
+Notes:
+------
+
+Only files ending in ".txt" are processed during directory traversal  
+Words are case-insensitive  
+Word length is dynamically allocated (no fixed limits)  
